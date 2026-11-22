@@ -965,3 +965,176 @@ a {
     border-color: var(--navy);
     color: #ffffff;
 }
+
+/* =========================================
+   Showtimes & Movie Search Page
+   ========================================= */
+.schedule-page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+    background: #ffffff;
+}
+
+.schedule-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #d9d9d9;
+    padding: 8px 14px;
+    border-radius: 2px;
+    margin-bottom: 34px;
+}
+
+.schedule-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    text-align: center;
+    padding: 4px 8px;
+}
+
+.schedule-search-input::placeholder {
+    color: #111827;
+    font-weight: 700;
+}
+
+.schedule-search-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-radius: 2px;
+}
+
+.schedule-search-btn {
+    background: var(--navy);
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.schedule-search-btn:hover {
+    background: var(--navy-dark);
+}
+
+.schedule-movie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.schedule-movie-row {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.schedule-poster {
+    width: 175px;
+    aspect-ratio: 2 / 3;
+    background: #d9d9d9;
+    border-radius: 2px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.schedule-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.schedule-movie-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.schedule-movie-title {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.schedule-movie-title a:hover {
+    text-decoration: underline;
+}
+
+.schedule-submeta {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 11px;
+    color: #374151;
+    margin-bottom: 10px;
+}
+
+.schedule-format {
+    font-size: 13px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 14px;
+}
+
+.schedule-times-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 78px);
+    gap: 10px 14px;
+    margin-bottom: 16px;
+}
+
+.schedule-time-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    background: #d9d9d9;
+    color: #111827;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 2px;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.schedule-time-btn:hover {
+    background: var(--navy);
+    color: #ffffff;
+}
+
+.schedule-date-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.schedule-empty {
+    text-align: center;
+    padding: 36px 16px;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .schedule-movie-row {
+        flex-direction: column;
+        align-items: center;
+    }
+    .schedule-poster {
+        width: 160px;
+    }
+    .schedule-movie-info {
+        width: 100%;
+    }
+    .schedule-times-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

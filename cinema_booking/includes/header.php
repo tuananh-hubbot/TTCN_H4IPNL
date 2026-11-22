@@ -10,7 +10,7 @@ $currentCity = $_GET['city'] ?? 'TP. Hồ Chí Minh';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($pageTitle ?? 'Cinema Booking') ?></title>
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div class="site-wrapper">
@@ -50,10 +50,10 @@ $currentCity = $_GET['city'] ?? 'TP. Hồ Chí Minh';
         </div>
 
         <nav class="nav-menu">
-            <a href="index.php?tab=now_showing">LỊCH CHIẾU</a>
-            <a href="index.php?tab=now_showing">PHIM</a>
+            <a href="showtimes.php">LỊCH CHIẾU</a>
+            <a href="showtimes.php">PHIM</a>
             <a href="index.php#events">RẠP</a>
-            <a href="index.php?tab=now_showing">GIÁ VÉ</a>
+            <a href="showtimes.php">GIÁ VÉ</a>
             <a href="index.php#events">TIN MỚI VÀ ƯU ĐÃI</a>
             <a href="index.php#footer">NHƯỢNG QUYỀN</a>
             <a href="my_tickets.php">THÀNH VIÊN</a>
