@@ -3,14 +3,15 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$host = 'localhost';
-$dbname = 'cinema_db';
-$username = 'root';
-$password = ''; // Mặc định XAMPP/Laragon để rỗng; nếu có mật khẩu thì điền vào đây
+$host = 'sql212.infinityfree.com';
+$port = '3306';
+$dbname = 'if0_43613667_cinema_db';
+$username = 'if0_43613667';
+$password = 'NTD6MA5LwV1ZKI'; // Thay bằng mật khẩu vPanel thực tế
 
 try {
     $pdo = new PDO(
-        "mysql:host={$host};dbname={$dbname};charset=utf8mb4",
+        "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
         $username,
         $password,
         [
