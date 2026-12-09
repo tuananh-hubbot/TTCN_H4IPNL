@@ -12,22 +12,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!filter_var($emailInput, FILTER_VALIDATE_EMAIL) || $password === '') {
         $error = 'Vui lòng nhập email hợp lệ và mật khẩu.';
     } else {
-        $stmt = $pdo->prepare("SELECT id, full_name, password, role FROM users WHERE email = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT id, full_name, password, role, is_verified FROM users WHERE email = ? LIMIT 1");
         $stmt->execute([$emailInput]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            session_regenerate_id(true);
-            $_SESSION['user_id'] = (int)$user['id'];
-            $_SESSION['full_name'] = $user['full_name'];
-            $_SESSION['role'] = $user['role'];
-
-            if ($user['role'] === 'admin') {
-                header('Location: admin/dashboard.php');
+            if ((int)($user['is_verified'] ?? 0) !== 1) {
+                $error = 'Tài khoản chưa được xác nhận qua email. Vui lòng kiểm tra hộp thư (kể cả mục Spam) để kích hoạt trước khi đăng nhập.';
             } else {
-                header('Location: index.php');
+                session_regenerate_id(true);
+                $_SESSION['user_id'] = (int)$user['id'];
+                $_SESSION['full_name'] = $user['full_name'];
+                $_SESSION['role'] = $user['role'] ?? 'user';
+
+                if ($user['role'] === 'admin') {
+                    header('Location: admin/dashboard.php');
+                } else {
+                    header('Location: index.php');
+                }
+                exit;
             }
-            exit;
         } else {
             $error = 'Email hoặc mật khẩu không chính xác.';
         }
@@ -50,7 +54,7 @@ require_once 'includes/header.php';
             <?php endif; ?>
 
             <?php if (isset($_GET['registered'])): ?>
-                <div class="auth-alert success">Đăng ký thành công! Vui lòng đăng nhập.</div>
+                <div class="auth-alert success">Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản trước khi đăng nhập.</div>
             <?php endif; ?>
 
             <form method="POST" action="login.php" novalidate>

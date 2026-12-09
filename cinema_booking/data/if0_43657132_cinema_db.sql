@@ -124,3 +124,8 @@ INSERT INTO showtimes (movie_id, room_id, show_date, start_time, base_price) VAL
 (1, 1, CURDATE(), '19:00:00', 85000),
 (1, 2, CURDATE(), '21:15:00', 95000),
 (2, 1, DATE_ADD(CURDATE(), INTERVAL 1 DAY), '18:30:00', 80000);
+
+ALTER TABLE `users`
+ADD COLUMN `is_verified` TINYINT(1) NOT NULL DEFAULT 0,
+ADD COLUMN `verify_code` VARCHAR(10) NULL,
+ADD COLUMN `verify_expires_at` DATETIME NULL;
