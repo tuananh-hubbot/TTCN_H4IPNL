@@ -1,10 +1,7 @@
 <?php
 require_once 'config/db.php';
-
-// Tạm thời gán user_id = 2 để test nhanh nếu chưa login (khi làm login.php sẽ bỏ dòng này)
-//if (!isset($_SESSION['user_id'])) {
-//    $_SESSION['user_id'] = 2;
-//}
+require_once 'includes/ticket_helper.php';
+cleanupExpiredPendingBookings($pdo);
 
 $showtime_id = isset($_GET['showtime_id']) ? (int)$_GET['showtime_id'] : 1;
 

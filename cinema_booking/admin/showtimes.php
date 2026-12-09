@@ -103,6 +103,7 @@ $showtimes = $pdo->query("
         <a href="dashboard.php">Tổng quan</a>
         <a href="movies.php">Quản lý Phim</a>
         <a href="showtimes.php">Quản lý Suất chiếu</a>
+        <a href="bookings.php">Quản lý vé</a>
         <a href="../index.php">Xem trang khách</a>
     </div>
 
