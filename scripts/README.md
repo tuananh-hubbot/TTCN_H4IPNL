@@ -1,2 +1,3 @@
 # Scripts
-Để trống cho các script hỗ trợ phát triển trong các giai đoạn tiếp theo.
+
+Thư mục này dành cho tiện ích hỗ trợ dự án PHP. Hiện chưa có script bắt buộc để build/chạy; các lệnh Docker Compose nằm trong README ở thư mục gốc.
