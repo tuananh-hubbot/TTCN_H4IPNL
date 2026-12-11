@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Lịch Chiếu - Cinema Booking';
-require_once 'config/db.php';
+require_once __DIR__ . '/config/db.php';
 
 $keyword = trim($_GET['q'] ?? '');
 
@@ -37,7 +37,7 @@ foreach ($allShowtimes as $st) {
     $showtimesByMovie[(int)$st['movie_id']][] = $st;
 }
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main class="schedule-page-wrap">
@@ -130,4 +130,4 @@ require_once 'includes/header.php';
 
 </main>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

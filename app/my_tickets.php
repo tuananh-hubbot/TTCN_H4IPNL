@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Vé Của Tôi - Cinema Booking';
-require_once 'config/db.php';
-require_once 'includes/ticket_helper.php';
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/includes/ticket_helper.php';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -84,7 +84,7 @@ if (!empty($bookings)) {
     }
 }
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <style>
@@ -265,4 +265,4 @@ require_once 'includes/header.php';
 })();
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
