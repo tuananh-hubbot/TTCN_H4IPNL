@@ -7,3 +7,6 @@ _backup/
 .vscode/
 .idea/
 .DS_Store
+
+# Local runtime credentials
+secrets/
