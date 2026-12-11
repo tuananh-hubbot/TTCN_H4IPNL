@@ -1,6 +1,6 @@
 <?php
-require_once 'config/db.php';
-require_once 'includes/ticket_helper.php';
+require_once __DIR__ . '/config/db.php';
+require_once __DIR__ . '/includes/ticket_helper.php';
 cleanupExpiredPendingBookings($pdo);
 
 $showtime_id = isset($_GET['showtime_id']) ? (int)$_GET['showtime_id'] : 1;

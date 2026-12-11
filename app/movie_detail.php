@@ -1,5 +1,5 @@
 <?php
-require_once 'config/db.php';
+require_once __DIR__ . '/config/db.php';
 
 $movie_id = isset($_GET['id']) ? (int)$_GET['id'] : 1;
 
@@ -9,9 +9,9 @@ $movie = $stmt->fetch();
 
 if (!$movie) {
     $pageTitle = 'Không tìm thấy phim - Cinema Booking';
-    require_once 'includes/header.php';
+    require_once __DIR__ . '/includes/header.php';
     echo '<main class="movie-detail-wrap"><p>Không tìm thấy phim.</p><p><a href="index.php" style="color:var(--navy);font-weight:bold;">← Quay lại trang chủ</a></p></main>';
-    require_once 'includes/footer.php';
+    require_once __DIR__ . '/includes/footer.php';
     exit;
 }
 
@@ -58,7 +58,7 @@ foreach ($showtimes as $st) {
 
 $hasPoster = !empty($movie['poster']) && file_exists(__DIR__ . '/assets/uploads/' . $movie['poster']);
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main class="movie-detail-wrap">
@@ -138,4 +138,4 @@ require_once 'includes/header.php';
 })();
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

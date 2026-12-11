@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Đăng Nhập - Cinema Booking';
-require_once 'config/db.php';
+require_once __DIR__ . '/config/db.php';
 
 $error = '';
 $emailInput = '';
@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <main class="auth-section">
@@ -89,4 +89,4 @@ require_once 'includes/header.php';
     </div>
 </main>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

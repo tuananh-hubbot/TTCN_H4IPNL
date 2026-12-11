@@ -1,14 +1,12 @@
-# local secrets
+# Local secrets and backup
 .env
 !.env.example
-# Java
-backend/target/
-*.class
-# Angular
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
-# Editors
+_backup/
+
+# Editor and OS files
 .vscode/
 .idea/
 .DS_Store
+
+# Local runtime credentials
+secrets/

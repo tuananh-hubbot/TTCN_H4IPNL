@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Trang Chủ - Cinema Booking';
-require_once 'config/db.php';
+require_once __DIR__ . '/config/db.php';
 
 // Lấy tab đang chọn (mặc định: now_showing)
 $tab = $_GET['tab'] ?? 'now_showing';
@@ -22,7 +22,7 @@ if ($tab === 'special') {
 $movies = $stmt->fetchAll();
 
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- Banner Slider -->
@@ -169,4 +169,4 @@ require_once 'includes/header.php';
 })();
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
