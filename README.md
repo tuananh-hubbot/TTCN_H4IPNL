@@ -17,6 +17,8 @@ Dự án sử dụng PHP, Apache và MariaDB. Mã nguồn PHP nằm trong `app/`
 
 Compose tạo MariaDB 11.8, đợi healthcheck rồi khởi động PHP 8.4/Apache. CSDL được import từ `database/init/001_cinema_booking.sql` khi volume database được tạo lần đầu. Dữ liệu CSDL và ảnh tải lên nằm trong các named volume `db_data` và `uploads_data`.
 
+SQL dump chứa schema và dữ liệu tại thời điểm xuất, nên database Docker được khởi tạo từ bản sao đó. Hai database ban đầu có thể giống nhau, nhưng Docker và InfinityFree là hai database độc lập; thay đổi đặt vé trên bên này sẽ không tự xuất hiện bên kia.
+
 Để dừng: `docker compose down`. Dữ liệu được giữ trong volumes. Muốn tạo CSDL sạch để import lại từ đầu, dùng `docker compose down -v` (lệnh này xóa dữ liệu trong volumes).
 
 ## Cấu hình bí mật
@@ -41,3 +43,4 @@ _backup/              ZIP nguyên trạng trước di chuyển (chỉ lưu local
 ```
 
 Múi giờ PHP/container là `Asia/Ho_Chi_Minh`; charset kết nối MySQL dùng `utf8mb4`.
+
