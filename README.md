@@ -25,6 +25,7 @@ SQL dump chứa schema và dữ liệu tại thời điểm xuất, nên databas
 
 - `.env.example` chỉ là mẫu cho DB local. Tạo `.env` cục bộ và chọn mật khẩu mới cho DB.
 - `secrets/mail.php` được tạo từ file mẫu và chỉ lưu trên máy chạy Docker; không commit file này.
+- Khi chạy trong Docker, pp/config/db.php kết nối tới service db; khi chạy ngoài Compose, nó đọc secrets/hosting-db.php. Hai kết nối dùng database riêng, không đồng bộ.
 - Không commit `.env`, mật khẩu SMTP/DB hoặc bản sao lưu `_backup/`.
 - Giá trị SMTP cũ trong lịch sử Git đã bị lộ; cần thu hồi và tạo lại trước khi bật gửi email hoặc đẩy commit ra remote.
 
@@ -43,4 +44,5 @@ _backup/              ZIP nguyên trạng trước di chuyển (chỉ lưu local
 ```
 
 Múi giờ PHP/container là `Asia/Ho_Chi_Minh`; charset kết nối MySQL dùng `utf8mb4`.
+
 
