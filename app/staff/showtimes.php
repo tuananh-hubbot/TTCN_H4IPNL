@@ -93,7 +93,7 @@ if ($currentShowtime) {
             FROM booking_details bd
             JOIN seats s ON bd.seat_id = s.id
             WHERE bd.booking_id IN ($placeholders)
-            ORDER BY s.seat_row ASC, s.seat_number ASC
+            ORDER BY s.seat_row ASC, CAST(s.seat_number AS UNSIGNED) ASC, s.seat_number ASC
         ");
         $stmtSeats->execute($bIds);
         foreach ($stmtSeats->fetchAll(PDO::FETCH_ASSOC) as $sRow) {
@@ -145,7 +145,7 @@ if ($currentShowtime) {
     .badge-ok { color: #166534; background: #dcfce7; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
     .badge-warn { color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
     .badge-muted { color: #374151; background: #e5e7eb; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
-    .action-link { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 13px; }
+    .action-link { color: #2563eb; text-decoration: none; font-weight: 600; font-size: 13px; margin-right: 8px; }
     .action-link:hover { text-decoration: underline; }
 </style>
 
@@ -159,6 +159,7 @@ if ($currentShowtime) {
         </div>
         <div class="st-nav">
             <a href="index.php" class="btn-outline">← Trang nhân viên</a>
+            <a href="pos.php?showtime_id=<?= (int)$selectedShowtimeId ?>" class="btn-outline">Bán vé quầy</a>
             <a href="check_ticket.php" class="btn-primary">Soát Vé (QR / Mã Vé)</a>
         </div>
     </div>
@@ -258,6 +259,9 @@ if ($currentShowtime) {
                                         <?php if ($status === 'confirmed' && !empty($b['ticket_code'])): ?>
                                             <a href="check_ticket.php?ticket_code=<?= urlencode($b['ticket_code']) ?>" class="action-link">
                                                 <?= $isChecked ? 'Xem vé' : 'Soát ngay' ?>
+                                            </a>
+                                            <a href="print_ticket.php?ticket_code=<?= urlencode($b['ticket_code']) ?>" target="_blank" class="action-link">
+                                                In vé
                                             </a>
                                         <?php else: ?>
                                             <span style="color: #9ca3af; font-size: 13px;">—</span>

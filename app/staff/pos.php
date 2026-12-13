@@ -62,10 +62,11 @@ foreach ($showtimes as $stItem) {
 /**
  * Tính giá từng ghế theo suất chiếu (chỉnh thêm tại đây nếu ghế VIP có phụ thu riêng)
  */
-function calculateSeatPrice(array $showtime, string $seatType): float
-{
-    $base = (float)($showtime['base_price'] ?? 0);
-    return $base;
+if (!function_exists('calculateSeatPrice')) {
+    function calculateSeatPrice(array $showtime, string $seatType): float
+    {
+        return (float)($showtime['base_price'] ?? 0);
+    }
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'create_pos_booking') {
@@ -190,7 +191,7 @@ if ($currentShowtime) {
         SELECT id, seat_row, seat_number, seat_type
         FROM seats
         WHERE room_id = ?
-        ORDER BY seat_row ASC, seat_number ASC
+        ORDER BY seat_row ASC, CAST(seat_number AS UNSIGNED) ASC, seat_number ASC
     ");
     $stmtAllSeats->execute([(int)$currentShowtime['room_id']]);
     $roomSeats = $stmtAllSeats->fetchAll(PDO::FETCH_ASSOC);
@@ -212,6 +213,12 @@ $seatsByRow = [];
 foreach ($roomSeats as $rs) {
     $seatsByRow[$rs['seat_row']][] = $rs;
 }
+foreach ($seatsByRow as $rKey => &$rList) {
+    usort($rList, static function (array $a, array $b): int {
+        return ((int)$a['seat_number']) <=> ((int)$b['seat_number']);
+    });
+}
+unset($rList);
 
 
 ?>
@@ -280,7 +287,7 @@ foreach ($roomSeats as $rs) {
             <div id="posQrBox"></div>
             <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
                 <a href="check_ticket.php?ticket_code=<?= urlencode($createdBooking['ticket_code']) ?>" class="btn-primary">Mở trang soát vé mã này</a>
-                <button type="button" class="btn-outline" onclick="window.print()">In phiếu vé</button>
+                <a href="print_ticket.php?ticket_code=<?= urlencode($createdBooking['ticket_code']) ?>&auto=1" target="_blank" class="btn-outline">In phiếu vé</a>
             </div>
         </div>
     <?php endif; ?>
@@ -412,3 +419,4 @@ foreach ($roomSeats as $rs) {
     <?php endif; ?>
 })();
 </script>
+
