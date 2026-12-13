@@ -97,8 +97,10 @@ if (!empty($recentChecked)) {
 
 <main class="staff-wrap">
     <div class="staff-actions">
-        <a href="../index.php" class="btn-home-link">← Trang chính</a>
-    </div>
+            <a href="../index.php" class="btn-home-link">← Trang chính</a>
+            <a href="showtimes.php" class="btn-home-link">Vé theo suất chiếu</a>
+            <a href="pos.php" class="btn-home-link">Bán vé tại quầy</a>
+        </div>
     <div class="staff-top">
         <div>
             <h2 style="margin: 0;">Giao Diện Nhân Viên</h2>
