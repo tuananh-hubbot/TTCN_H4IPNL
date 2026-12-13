@@ -3,6 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 $currentCity = $_GET['city'] ?? 'TP. Hồ Chí Minh';
+$currentRole = strtolower((string)($_SESSION['role'] ?? ''));
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -21,9 +22,12 @@ $currentCity = $_GET['city'] ?? 'TP. Hồ Chí Minh';
             <span>Xin chào, <strong><?= htmlspecialchars($_SESSION['full_name'] ?? 'Thành viên') ?></strong></span>
             <span>|</span>
             <a href="my_tickets.php">Vé của tôi</a>
-            <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
+            <?php if ($currentRole === 'admin'): ?>
                 <span>|</span>
                 <a href="admin/dashboard.php">Quản trị</a>
+            <?php elseif ($currentRole === 'staff'): ?>
+                <span>|</span>
+                <a href="staff/index.php">Khu vực nhân viên</a>
             <?php endif; ?>
             <span>|</span>
             <a href="logout.php">Đăng xuất</a>

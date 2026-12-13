@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: sql307.infinityfree.com
--- Thời gian đã tạo: Th12 09, 2026 lúc 06:55 PM
+-- Thời gian đã tạo: Th12 13, 2026 lúc 05:25 AM
 -- Phiên bản máy phục vụ: 11.8.10-MariaDB
 -- Phiên bản PHP: 8.4.28
 
@@ -34,8 +34,16 @@ CREATE TABLE `bookings` (
   `showtime_id` int(11) NOT NULL,
   `total_amount` decimal(10,0) NOT NULL,
   `status` enum('pending','confirmed','cancelled') NOT NULL DEFAULT 'pending',
+  `checked_in_at` datetime DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `bookings`
+--
+
+INSERT INTO `bookings` (`id`, `user_id`, `ticket_code`, `showtime_id`, `total_amount`, `status`, `checked_in_at`, `created_at`) VALUES
+(13, 8, 'DC-20261213-2E2AEA93', 10, 105000, 'confirmed', '2026-12-13 02:19:48', '2026-12-13 10:17:02');
 
 -- --------------------------------------------------------
 
@@ -50,6 +58,13 @@ CREATE TABLE `booking_details` (
   `seat_id` int(11) NOT NULL,
   `price` decimal(10,0) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Đang đổ dữ liệu cho bảng `booking_details`
+--
+
+INSERT INTO `booking_details` (`id`, `booking_id`, `showtime_id`, `seat_id`, `price`) VALUES
+(13, 13, 10, 28, 105000);
 
 -- --------------------------------------------------------
 
@@ -268,7 +283,7 @@ CREATE TABLE `users` (
   `full_name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `role` enum('user','admin') DEFAULT 'user',
+  `role` enum('user','staff','admin') NOT NULL DEFAULT 'user',
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   `is_verified` tinyint(1) NOT NULL DEFAULT 0,
   `verify_token` varchar(64) DEFAULT NULL,
@@ -282,7 +297,8 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id`, `full_name`, `email`, `password`, `role`, `created_at`, `is_verified`, `verify_token`, `verify_expires_at`) VALUES
 (1, 'Quản Trị Viên', 'admin@cinema.vn', '$2y$12$/4AuHUWJiP9bRlCYNNn8suJdH1SUhDjIbnDA8cxpsOkzuveO9x.xe', 'admin', '2026-12-09 19:07:21', 1, NULL, NULL),
 (2, 'Nguyễn Văn An', 'user@cinema.vn', '$2y$12$/4AuHUWJiP9bRlCYNNn8suJdH1SUhDjIbnDA8cxpsOkzuveO9x.xe', 'user', '2026-12-09 19:07:21', 1, NULL, NULL),
-(8, 'Đoàn Nguyễn Tuấn Anh', 'tubin0654@gmail.com', '$2y$12$/4AuHUWJiP9bRlCYNNn8suJdH1SUhDjIbnDA8cxpsOkzuveO9x.xe', 'user', '2026-12-09 21:50:15', 1, NULL, NULL);
+(8, 'Đoàn Nguyễn Tuấn Anh', 'tubin0654@gmail.com', '$2y$12$/4AuHUWJiP9bRlCYNNn8suJdH1SUhDjIbnDA8cxpsOkzuveO9x.xe', 'user', '2026-12-09 21:50:15', 1, NULL, NULL),
+(9, 'Nhân Viên Quầy / Soát Vé', 'staff@cinema.vn', '$2y$12$/4AuHUWJiP9bRlCYNNn8suJdH1SUhDjIbnDA8cxpsOkzuveO9x.xe', 'staff', '2026-12-13 10:05:00', 1, NULL, NULL);
 
 --
 -- Chỉ mục cho các bảng đã đổ
@@ -349,13 +365,13 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT cho bảng `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT cho bảng `booking_details`
 --
 ALTER TABLE `booking_details`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT cho bảng `movies`
@@ -385,7 +401,7 @@ ALTER TABLE `showtimes`
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- Ràng buộc đối với các bảng kết xuất

@@ -2,6 +2,27 @@
 $pageTitle = 'Đăng Nhập - Cinema Booking';
 require_once __DIR__ . '/config/db.php';
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+function redirectByRole(string $role): void
+{
+    $normalized = strtolower(trim($role));
+    if ($normalized === 'admin') {
+        header('Location: admin/dashboard.php');
+    } elseif ($normalized === 'staff') {
+        header('Location: staff/index.php');
+    } else {
+        header('Location: index.php');
+    }
+    exit;
+}
+
+if (!empty($_SESSION['user_id'])) {
+    redirectByRole((string)($_SESSION['role'] ?? 'user'));
+}
+
 $error = '';
 $emailInput = '';
 
@@ -14,23 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $stmt = $pdo->prepare("SELECT id, full_name, password, role, is_verified FROM users WHERE email = ? LIMIT 1");
         $stmt->execute([$emailInput]);
-        $user = $stmt->fetch();
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user && password_verify($password, $user['password'])) {
             if ((int)($user['is_verified'] ?? 0) !== 1) {
                 $error = 'Tài khoản chưa được xác nhận qua email. Vui lòng kiểm tra hộp thư (kể cả mục Spam) để kích hoạt trước khi đăng nhập.';
             } else {
+                $role = strtolower((string)($user['role'] ?? 'user'));
+                if (!in_array($role, ['user', 'staff', 'admin'], true)) {
+                    $role = 'user';
+                }
+
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = (int)$user['id'];
                 $_SESSION['full_name'] = $user['full_name'];
-                $_SESSION['role'] = $user['role'] ?? 'user';
+                $_SESSION['role'] = $role;
 
-                if ($user['role'] === 'admin') {
-                    header('Location: admin/dashboard.php');
-                } else {
-                    header('Location: index.php');
-                }
-                exit;
+                redirectByRole($role);
             }
         } else {
             $error = 'Email hoặc mật khẩu không chính xác.';
