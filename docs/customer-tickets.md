@@ -2,11 +2,13 @@
 
 ## Cài đặt
 
-1. Sao lưu cơ sở dữ liệu trước khi cập nhật. Chạy `database/migrations/001_booking_history.sql` trên MariaDB bằng tài khoản có quyền tạo trigger. Công cụ nhập SQL cần hỗ trợ `DELIMITER`. Migration thêm cột thời điểm gửi email và lưu tóm tắt khi đơn pending bị xóa.
+1. Sao lưu cơ sở dữ liệu trước khi cập nhật. Chạy `database/migrations/001_booking_history.sql` trên MariaDB. Migration thêm cột thời điểm gửi email và bảng lịch sử. PHP lưu lịch sử khi hủy hoặc hết hạn.
 2. Với PHP cài trực tiếp, chạy `composer install --no-dev` trong `app`. Cần PHP có GD, PDO MySQL, DOM và mbstring. Với Docker, chạy `docker compose build web` rồi `docker compose up -d`. Migration vẫn cần chạy riêng trên database hiện có.
 3. Đặt `VIETQR_BANK_BIN` và `VIETQR_ACCOUNT_NO` trong `.env` khi dùng Docker. Với PHP trực tiếp, cung cấp hai biến môi trường cho tiến trình PHP. Trang tải ảnh QR từ img.vietqr.io với số tiền và mã đơn.
 4. Cấu hình SMTP trong `app/config/mail.php` hoặc dùng tệp `secrets/mail.php` được Docker Compose gắn vào vị trí đó. PHPMailer đã có trong dự án.
 5. Chạy `database/migrations/002_manual_payment_confirmation.sql` để lưu thời điểm và nhân viên đối soát.
+
+Nếu đã cài bản cũ có trigger `archive_pending_booking`, cần gỡ trigger đó trước khi dùng PHP mới để tránh ghi lịch sử hai lần. Bản Docker cục bộ đã được cập nhật.
 
 ## Phạm vi hoạt động
 

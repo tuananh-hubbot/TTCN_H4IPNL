@@ -6,17 +6,62 @@ function generateTicketCode(): string
     return 'DC-' . date('Ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
 }
 
-/**
- * Xóa các đơn pending quá 10 phút -> ON DELETE CASCADE tự nhả ghế ở booking_details
- */
+// Archive pending bookings before deleting them. Reuse the caller's transaction
+// when booking is already in progress.
+function archivePendingBookings(PDO $pdo, ?int $bookingId = null, ?int $userId = null): int
+{
+    $ownTransaction = !$pdo->inTransaction();
+    if ($ownTransaction) {
+        $pdo->beginTransaction();
+    }
+    try {
+        $condition = $bookingId === null
+            ? "b.created_at <= NOW() - INTERVAL 10 MINUTE"
+            : "b.id = ? AND b.user_id = ?";
+        $stmt = $pdo->prepare("
+            SELECT b.id, b.user_id, b.ticket_code, b.total_amount,
+                   m.title AS movie_title, r.name AS room_name, st.show_date, st.start_time
+            FROM bookings b
+            LEFT JOIN showtimes st ON st.id = b.showtime_id
+            LEFT JOIN movies m ON m.id = st.movie_id
+            LEFT JOIN rooms r ON r.id = st.room_id
+            WHERE b.status = 'pending' AND $condition
+            FOR UPDATE
+        ");
+        $stmt->execute($bookingId === null ? [] : [$bookingId, $userId]);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $archive = $pdo->prepare("
+            INSERT INTO booking_history
+                (booking_id, user_id, ticket_code, movie_title, room_name,
+                 show_date, start_time, total_amount, reason)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+        $delete = $pdo->prepare("DELETE FROM bookings WHERE id = ? AND status = 'pending'");
+        $count = 0;
+        foreach ($rows as $row) {
+            $archive->execute([
+                $row['id'], $row['user_id'], $row['ticket_code'], $row['movie_title'],
+                $row['room_name'], $row['show_date'], $row['start_time'],
+                $row['total_amount'], $bookingId === null ? 'expired' : 'cancelled'
+            ]);
+            $delete->execute([$row['id']]);
+            $count += $delete->rowCount();
+        }
+        if ($ownTransaction) {
+            $pdo->commit();
+        }
+        return $count;
+    } catch (Throwable $e) {
+        if ($ownTransaction && $pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        throw $e;
+    }
+}
+
 function cleanupExpiredPendingBookings(PDO $pdo): void
 {
-    $stmt = $pdo->prepare("
-        DELETE FROM bookings
-        WHERE status = 'pending'
-          AND created_at <= (NOW() - INTERVAL 10 MINUTE)
-    ");
-    $stmt->execute();
+    archivePendingBookings($pdo);
 }
 
 /**
@@ -45,16 +90,7 @@ function payPendingBooking(PDO $pdo, int $bookingId, int $userId): bool
 function cancelPendingBooking(PDO $pdo, int $bookingId, int $userId): bool
 {
     cleanupExpiredPendingBookings($pdo);
-
-    $stmt = $pdo->prepare("
-        DELETE FROM bookings
-        WHERE id = ?
-          AND user_id = ?
-          AND status = 'pending'
-    ");
-    $stmt->execute([$bookingId, $userId]);
-
-    return $stmt->rowCount() > 0;
+    return archivePendingBookings($pdo, $bookingId, $userId) > 0;
 }
 
 /**
