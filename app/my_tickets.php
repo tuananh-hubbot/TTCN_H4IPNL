@@ -75,6 +75,84 @@ require_once __DIR__ . '/includes/header.php';
 .customer-card .qr img {width:136px;height:136px}
 .ticket-note {padding:10px;background:#e0f2fe;border-radius:7px}
 @media(max-width:600px){.customer-card{flex-direction:column}.customer-card .qr{border-left:0;border-top:1px dashed #cbd5e1;padding:12px 0 0}}
+.tickets-container { max-width: 820px; margin: 32px auto; padding: 0 16px; }
+.ticket-item {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.ticket-info { flex: 1 1 360px; }
+.ticket-qr-col {
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px dashed #d1d5db;
+    padding-left: 18px;
+}
+.badge-pending {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+}
+.badge-confirmed {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 13px;
+    font-weight: 600;
+}
+.pending-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+.btn-fake-pay {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #16a34a;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-cancel-ticket {
+    padding: 9px 14px;
+    border: 1px solid #dc2626;
+    border-radius: 6px;
+    background: #fff;
+    color: #dc2626;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-cancel-ticket:hover {
+    background: #fee2e2;
+}
+.notice-msg { padding: 12px; border-radius: 6px; margin-bottom: 16px; }
+.notice-ok { background: #dcfce7; color: #166534; }
+.notice-err { background: #fee2e2; color: #991b1b; }
+.site-wrapper {
+max-width: 1140px;
+margin: 0 auto;
+background: var(--bg-page);
+color: black;
+box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+overflow-x: hidden;
+}
 </style>
 <main class="customer-tickets">
 <h2>Vé của tôi</h2>
