@@ -34,6 +34,7 @@ $totalRevenue = (float)$pdo->query("SELECT COALESCE(SUM(total_amount), 0) FROM b
         <a href="movies.php">Quản lý Phim</a>
         <a href="showtimes.php">Quản lý Suất chiếu</a>
         <a href="bookings.php">Quản lý vé</a>
+        <a href="../staff/pending_payments.php">Đối soát thanh toán</a>
         <a href="../index.php">Xem trang khách</a>
     </div>
 

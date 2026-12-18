@@ -100,6 +100,7 @@ if (!empty($recentChecked)) {
             <a href="../index.php" class="btn-home-link">← Trang chính</a>
             <a href="showtimes.php" class="btn-home-link">Vé theo suất chiếu</a>
             <a href="pos.php" class="btn-home-link">Bán vé tại quầy</a>
+            <a href="pending_payments.php" class="btn-home-link">Đối soát thanh toán</a>
         </div>
     <div class="staff-top">
         <div>

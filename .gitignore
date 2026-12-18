@@ -10,3 +10,4 @@ _backup/
 
 # Local runtime credentials
 secrets/
+app/vendor/

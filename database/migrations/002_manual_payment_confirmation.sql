@@ -1,0 +1,3 @@
+ALTER TABLE bookings
+    ADD COLUMN IF NOT EXISTS confirmed_at DATETIME NULL,
+    ADD COLUMN IF NOT EXISTS confirmed_by INT NULL;

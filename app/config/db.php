@@ -55,6 +55,14 @@ $dbname = 'if0_43657132_cinema_db';
 $username = 'if0_43657132';
 $password = 'Xr1D3MetQmwj'; // Thay bằng mật khẩu vPanel thực tế
 
+if (getenv('DB_HOST')) {
+    $host = getenv('DB_HOST');
+    $port = getenv('DB_PORT') ?: '3306';
+    $dbname = getenv('DB_NAME') ?: $dbname;
+    $username = getenv('DB_USER') ?: $username;
+    $password = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : $password;
+}
+
 try {
     $pdo = new PDO(
         "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4",
