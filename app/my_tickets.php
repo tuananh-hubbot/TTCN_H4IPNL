@@ -158,6 +158,14 @@ require_once __DIR__ . '/includes/header.php';
     .notice-msg { padding: 12px; border-radius: 6px; margin-bottom: 16px; }
     .notice-ok { background: #dcfce7; color: #166534; }
     .notice-err { background: #fee2e2; color: #991b1b; }
+    .site-wrapper {
+    max-width: 1140px;
+    margin: 0 auto;
+    background: var(--bg-page);
+    color: black;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+    overflow-x: hidden;
+}
 </style>
 
 <main class="tickets-container">
