@@ -13,6 +13,11 @@ $currentRole = strtolower((string)($_SESSION['role'] ?? ''));
     <title><?= htmlspecialchars($pageTitle ?? 'Cinema Booking') ?></title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
+<style>
+    .city-select {
+            color: black;
+}
+</style>
 <body>
 <div class="site-wrapper">
 

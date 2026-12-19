@@ -91,7 +91,7 @@ a {
     border-radius: 4px;
     font-size: 12px;
     background: #fff;
-    color: var(--text-dark);
+    color: black;
 }
 
 .nav-menu {
